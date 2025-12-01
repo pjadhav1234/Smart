@@ -1,9 +1,10 @@
 export default function Footer() {
   return (
-    <footer className="border-top mt-4 py-3 bg-white">
-      <div className="container text-center small text-muted">
-        AI Task Evaluator &middot; Built with React, Supabase & OpenAI
-      </div>
-    </footer>
+    <footer className="bg-white border-top py-3 mt-4">
+  <div className="container text-center small text-muted">
+    © 2025 AI Task Evaluator — Built with ❤️ using React, Supabase & OpenAI
+  </div>
+</footer>
+
   );
 }

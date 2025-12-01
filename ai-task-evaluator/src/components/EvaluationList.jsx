@@ -6,27 +6,34 @@ export default function EvaluationList({ evaluations, selected, onSelect }) {
   }
 
   return (
-    <div className="list-group small mb-2" style={{ maxHeight: 220, overflowY: "auto" }}>
-      {evaluations.map((ev) => (
-        <button
-          key={ev.id}
-          type="button"
-          className={
-            "list-group-item list-group-item-action d-flex justify-content-between align-items-center " +
-            (selected?.id === ev.id ? "active" : "")
-          }
-          onClick={() => onSelect(ev)}
-        >
-          <div>
-            <div className="fw-semibold">
-              {ev.tasks?.title || "Untitled Task"}
-            </div>
-            <div className="small">
-              Score: {ev.score ?? "—"} | {formatDate(ev.created_at)}
-            </div>
-          </div>
-        </button>
-      ))}
-    </div>
+    <div
+  className="list-group small shadow-sm border rounded"
+  style={{ maxHeight: 250, overflowY: "auto" }}
+>
+  {evaluations.map((ev) => (
+    <button
+      key={ev.id}
+      className={`list-group-item list-group-item-action ${
+        selected?.id === ev.id ? "active" : ""
+      }`}
+      onClick={() => onSelect(ev)}
+    >
+      <div className="fw-semibold">
+        <i className="bi bi-file-earmark-code me-1"></i>
+        {ev.tasks?.title}
+      </div>
+
+      <div className="text-muted small">
+        <i className="bi bi-star-fill text-warning me-1"></i>
+        Score: {ev.score}
+        <span className="ms-2">
+          <i className="bi bi-clock-history me-1"></i>
+          {formatDate(ev.created_at)}
+        </span>
+      </div>
+    </button>
+  ))}
+</div>
+
   );
 }

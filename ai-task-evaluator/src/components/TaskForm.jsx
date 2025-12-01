@@ -50,45 +50,63 @@ export default function TaskForm({ session, onEvaluated }) {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <div className="mb-2">
-        <label className="form-label">Task Title</label>
-        <input
-          className="form-control"
-          name="title"
-          required
-          value={form.title}
-          onChange={handleChange}
-          placeholder="e.g. Two Sum Problem in JavaScript"
-        />
-      </div>
-      <div className="mb-2">
-        <label className="form-label">Task Description</label>
-        <textarea
-          className="form-control"
-          name="description"
-          rows={2}
-          value={form.description}
-          onChange={handleChange}
-          placeholder="Short description of the coding task"
-        />
-      </div>
-      <div className="mb-2">
-        <label className="form-label">Your Solution Code</label>
-        <textarea
-          className="form-control font-monospace"
-          name="code"
-          rows={6}
-          required
-          value={form.code}
-          onChange={handleChange}
-          placeholder="// Paste your code here..."
-        />
-      </div>
-      {error && <div className="alert alert-danger py-1 small">{error}</div>}
-      <button className="btn btn-success" disabled={loading}>
-        {loading ? "Evaluating..." : "Run AI Evaluation"}
-      </button>
-    </form>
+    <form onSubmit={handleSubmit} className="card shadow-sm border-0 p-3">
+  <h5 className="fw-bold text-primary mb-3">
+    <i className="bi bi-pencil-square me-2"></i>
+    Submit a Coding Task
+  </h5>
+
+  <div className="mb-3">
+    <label className="form-label fw-semibold">Task Title</label>
+    <input
+      className="form-control form-control-lg"
+      name="title"
+      required
+      value={form.title}
+      onChange={handleChange}
+      placeholder="e.g. Two Sum Problem in JavaScript"
+    />
+  </div>
+
+  <div className="mb-3">
+    <label className="form-label fw-semibold">Task Description</label>
+    <textarea
+      className="form-control"
+      name="description"
+      rows={2}
+      value={form.description}
+      onChange={handleChange}
+      placeholder="Short description about the coding task"
+    />
+  </div>
+
+  <div className="mb-3">
+    <label className="form-label fw-semibold">Your Code</label>
+    <textarea
+      className="form-control font-monospace"
+      name="code"
+      rows={8}
+      required
+      value={form.code}
+      onChange={handleChange}
+      placeholder="// Paste your solution code here..."
+      style={{ background: "#f7f8fa" }}
+    />
+  </div>
+
+  {error && <div className="alert alert-danger py-2">{error}</div>}
+
+  <button className="btn btn-success btn-lg w-100" disabled={loading}>
+    {loading ? (
+      <>
+        <span className="spinner-border spinner-border-sm me-2"></span>
+        Evaluating...
+      </>
+    ) : (
+      "Run AI Evaluation"
+    )}
+  </button>
+</form>
+
   );
 }
